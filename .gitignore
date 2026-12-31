@@ -11,6 +11,9 @@ rules.toml
 *.sqlite-journal
 *.db
 
+# Runtime journal files
+*.jsonl
+
 # OS & editor files
 .DS_Store
 Thumbs.db
