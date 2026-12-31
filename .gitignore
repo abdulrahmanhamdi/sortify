@@ -14,6 +14,9 @@ rules.toml
 # Runtime journal files
 *.jsonl
 
+# Local Windows silent launcher
+*.vbs
+
 # OS & editor files
 .DS_Store
 Thumbs.db
