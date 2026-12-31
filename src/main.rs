@@ -134,6 +134,19 @@ fn run_app(cli: Cli) -> error::Result<()> {
 
             Ok(())
         }
+        Commands::Tray {
+            dry_run,
+            debounce_ms,
+        } => {
+            let config = Config::from_file(&cli.config)?;
+            let tray_config = tray::TrayRunConfig {
+                config,
+                journal_path: cli.journal,
+                dry_run,
+                debounce_ms,
+            };
+            tray::run_tray(tray_config, process_candidate)
+        }
     }
 }
 

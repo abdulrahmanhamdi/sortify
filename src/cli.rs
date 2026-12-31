@@ -53,6 +53,17 @@ pub enum Commands {
 
     /// Validate the `rules.toml` configuration file and exit.
     Check,
+
+    /// Run in the system tray with background directory watching.
+    Tray {
+        /// Simulate operations without moving files or writing to the journal.
+        #[arg(long)]
+        dry_run: bool,
+
+        /// Debounce duration in milliseconds while waiting for files to settle.
+        #[arg(long, default_value_t = 500)]
+        debounce_ms: u64,
+    },
 }
 
 #[cfg(test)]
@@ -131,5 +142,45 @@ mod tests {
     fn rejects_unknown_or_missing_subcommand() {
         assert!(Cli::try_parse_from(["sortify"]).is_err());
         assert!(Cli::try_parse_from(["sortify", "unknown"]).is_err());
+    }
+
+    #[test]
+    fn parses_tray_with_defaults() {
+        let cli = Cli::try_parse_from(["sortify", "tray"]).expect("parse tray defaults");
+        assert_eq!(cli.config, PathBuf::from("rules.toml"));
+        assert_eq!(cli.journal, PathBuf::from("sortify-journal.jsonl"));
+        assert_eq!(
+            cli.command,
+            Commands::Tray {
+                dry_run: false,
+                debounce_ms: 500,
+            }
+        );
+    }
+
+    #[test]
+    fn parses_tray_with_custom_flags() {
+        let cli = Cli::try_parse_from([
+            "sortify",
+            "tray",
+            "--dry-run",
+            "--debounce-ms",
+            "1200",
+            "--config",
+            "custom.toml",
+            "--journal",
+            "custom.jsonl",
+        ])
+        .expect("parse tray custom flags");
+
+        assert_eq!(cli.config, PathBuf::from("custom.toml"));
+        assert_eq!(cli.journal, PathBuf::from("custom.jsonl"));
+        assert_eq!(
+            cli.command,
+            Commands::Tray {
+                dry_run: true,
+                debounce_ms: 1200,
+            }
+        );
     }
 }
