@@ -5,6 +5,7 @@ mod error;
 mod executor;
 mod journal;
 mod matcher;
+mod tray;
 mod watcher;
 
 use std::fs;
