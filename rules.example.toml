@@ -1,0 +1,33 @@
+# Example configuration for sortify.
+# Copy this file to `rules.toml` and adjust paths and rules for your system.
+
+# Directories to watch for incoming files.
+watch_dirs = [
+  "C:/Users/YourName/Downloads",
+  "C:/Users/YourName/Desktop",
+]
+
+# Extensions to ignore while files are still being written or downloaded.
+ignore_extensions = ["tmp", "part", "crdownload", "download"]
+
+# Optional directory where detected duplicate files will be moved.
+duplicates_dir = "C:/Users/YourName/Sorted/Duplicates"
+
+# Rules are evaluated in order; the first matching rule wins.
+[[rules]]
+name = "documents"
+destination = "C:/Users/YourName/Sorted/Documents"
+extensions = ["pdf", "docx", "txt", "xlsx"]
+keywords = ["invoice", "report"]
+
+[[rules]]
+name = "images"
+destination = "C:/Users/YourName/Sorted/Images"
+extensions = ["png", "jpg", "jpeg", "webp"]
+min_size_bytes = 10240
+
+[[rules]]
+name = "archives"
+destination = "C:/Users/YourName/Sorted/Archives"
+extensions = ["zip", "rar", "7z", "tar", "gz"]
+max_size_bytes = 1073741824
