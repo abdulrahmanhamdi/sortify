@@ -1,0 +1,18 @@
+# Rust build artifacts
+/target/
+
+# Local configuration & environment
+rules.toml
+.env
+
+# Logs & databases
+*.log
+*.sqlite
+*.sqlite-journal
+*.db
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
