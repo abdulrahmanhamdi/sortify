@@ -52,14 +52,25 @@ sortify check --config rules.example.toml
 sortify scan --dry-run
 sortify scan
 
-# Continuous background watching
+# Continuous background watching (headless CLI)
 sortify run --dry-run --debounce-ms 500
 sortify run
+
+# Run in the system tray with background watching
+sortify tray --dry-run --debounce-ms 500
+sortify tray
 
 # Undo recent move operations
 sortify undo
 sortify undo --count 3
 ```
+
+### System Tray Mode (`sortify tray`)
+
+`sortify tray` runs the directory watcher in the background with a system tray icon and context menu:
+- **Pause Sorting / Resume Sorting:** Temporarily pauses or resumes file organization while updating the tray icon color (green when active, amber when paused).
+- **Undo Last Move:** Immediately restores the most recent move recorded in the journal.
+- **Quit:** Signals the background watcher to stop and exits cleanly.
 
 ### Logging
 
@@ -79,6 +90,7 @@ RUST_LOG=debug sortify scan --dry-run
 4. Under **Actions**, choose **Start a program**:
    - **Program/script:** `C:\path\to\sortify.exe`
    - **Add arguments:** `run --config C:\path\to\rules.toml --journal C:\path\to\sortify-journal.jsonl`
+     *(Use `tray` instead of `run` if you prefer a system tray icon with Pause/Resume and Undo controls.)*
    - **Start in:** `C:\path\to`
 5. Save the task (you can also run it immediately from the Task Scheduler library).
 
